@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body>
+
+    <h1>Alta/Modificacion de Estudiantes</h1>
+
+    <form th:action="@{/estudiantes/guardar}" th:object="${estudiante}" method="post">
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" /><br/>
+
+    <label>Primer Apellido:</label>
+    <input type="text" th:field="*{primerApellido}" /><br/>
+
+    <label>Segundo Apellido:</label>
+    <input type="text" th:field="*{segundoApellido}" /><br/>
+
+    <label>Género:</label>
+    <select th:field="*{genero}">
+        <option value="">-- Selecciona --</option>
+        <option th:value="HOMBRE">Masculino</option>
+        <option th:value="MUJER">Femenino</option>
+        <option th:value="OTRO">Otro</option>
+    </select><br/>
+
+    <label>Fecha de Matriculación:</label>
+    <input type="date" th:field="*{fechaAlta}" /><br/>
+
+    <label>Facultad:</label>
+    <select th:field="*{facultad}">
+        <option value="">-- Selecciona --</option>
+        <option th:each="fac : ${facultades}" th:value="${fac}" th:text="${fac.nombre}"></option>
+    </select><br/>
+
+    <label>Correos:</label><br/>
+    <div th:each="correo, iStat : *{correos}">
+        <input type="email" th:field="*{correos[__${iStat.index}__].direccion}" placeholder="Correo electrónico" />
+    </div><br/>
+
+    <label>Teléfonos:</label><br/>
+    <div th:each="tel, iStat : *{telefonos}">
+        <input type="text" th:field="*{telefonos[__${iStat.index}__].numero}" placeholder="Teléfono" />
+    </div><br/>
+
+    <button type="submit">Guardar</button>
+</form>
+
+    <br/>
+    <a th:href="@{/estudiantes}">Volver a la lista</a>
+    
+</body>
+</html>
